@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Asistencias</title>
+    <link rel="stylesheet" href="diseño.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>EL TANSITO DE CHILLOGALLO   </h1>
+        <h2>REGISTRO DE ASISTENCIA  </h2>
+
+        <div class="form">
+            <label for="nombre">NUMERO DE UNIDAD  Y NOMBRE :</label>
+            <input type="text" id="nombre" placeholder="Ingresa el nombre del estudiante">
+            <button id="registrar" onclick="registrarAsistencia()">Registrar a socio</button>
+        </div>
+
+        <!-- Formulario para registrar asistencia manual -->
+        <div class="manual-form">
+            <label for="selectEstudiantes">SELECCIONAR SOCIO:</label>
+            <select id="selectEstudiantes">
+                <option value="">Seleccionar socio</option>
+            </select>
+            <button onclick="registrarAsistenciaManual()">Registrar Asistencia </button>
+             <button onclick="eliminarAsistenciaManual()">eliminar asistencia </button>
+        </div>
+
+        <h2>Lista de Asistencias</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Asistencias</th>
+                    <th>Faltas</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaAsistencias">
+                <!-- Las asistencias se añadirán aquí -->
+            </tbody>
+        </table>
+
+        <div id="resumen">
+            <h3>Resumen</h3>
+            <p>Total de Asistencias: <span id="totalAsistencias">0</span></p>
+            <p>Total de Faltas: <span id="totalFaltas">0</span></p>
+        </div>
+
+        <button id="generarPdf" onclick="generarPdf()">Generar PDF</button>
+    </div>
+
+    <script src="codigo.js"></script>
+</body>
+</html>
